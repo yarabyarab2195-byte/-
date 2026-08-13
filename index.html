@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>اختبار محمد الباز للفحص الأولي للغة والتواصل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1A5F7A;
+            --primary-light: #F0F7F9;
+            --secondary: #00818A;
+            --accent: #29BB89;
+            --warning: #FF922B;
+            --danger: #E03131;
+            --bg-body: #F8FAF9;
+            --bg-card: #FFFFFF;
+            --text-main: #2B2D42;
+            --text-muted: #6C757D;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            direction: rtl;
+            text-align: right;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px 16px;
+            flex-grow: 1;
+        }
+
+        header.app-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 24px 20px;
+            border-bottom-left-radius: var(--radius-lg);
+            border-bottom-right-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .app-header h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .app-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .badge-author {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 24px 20px;
+            margin-top: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            margin-top: 12px;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(26, 95, 122, 0.25);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+            background-color: #14495e;
+        }
+
+        .btn-secondary {
+            background-color: #E2E8F0;
+            color: #4A5568;
+        }
+
+        .btn-secondary:active {
+            background-color: #CBD5E0;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border-color);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #FAFAFA;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            background: #FFF;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .radio-btn {
+            flex: 1;
+            min-width: 80px;
+            position: relative;
+        }
+
+        .radio-btn input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-btn label {
+            display: block;
+            padding: 10px;
+            text-align: center;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: #FAFAFA;
+            transition: all 0.2s;
+        }
+
+        .radio-btn input:checked + label {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .progress-header {
+            margin-bottom: 20px;
+        }
+
+        .progress-bar-bg {
+            height: 10px;
+            background-color: #E2E8F0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-category {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            color: #1A202C;
+        }
+
+        .option-card {
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #FFFFFF;
+        }
+
+        .option-card:hover {
+            border-color: var(--secondary);
+            background: #F4FBFB;
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            box-shadow: 0 2px 8px rgba(26, 95, 122, 0.15);
+        }
+
+        .option-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .option-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .option-radio {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #A0AEC0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+
+        .option-card.selected .option-radio {
+            border-color: var(--primary);
+            background-color: var(--primary);
+        }
+
+        .option-card.selected .option-radio::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .nav-buttons .btn {
+            margin-top: 0;
+        }
+
+        .alert-box {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .alert-info {
+            background-color: #EBF8FF;
+            border-right: 4px solid #3182CE;
+            color: #2B6CB0;
+        }
+
+        .alert-warning {
+            background-color: #FFFFE0;
+            border-right: 4px solid var(--warning);
+            color: #B7791F;
+        }
+
+        .alert-danger {
+            background-color: #FFF5F5;
+            border-right: 4px solid var(--danger);
+            color: #C53030;
+        }
+
+        /* Results Styling */
+        .report-header {
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 2px dashed var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .report-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .child-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            background: #F7FAFC;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            font-size: 0.88rem;
+        }
+
+        .meta-item {
+            color: #4A5568;
+        }
+
+        .meta-item strong {
+            color: var(--text-main);
+        }
+
+        .main-status-box {
+            text-align: center;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 24px;
+            color: white;
+        }
+
+        .status-reassuring { background: linear-gradient(135deg, #28a745, #20c997); }
+        .status-mild { background: linear-gradient(135deg, #fd7e14, #ffc107); }
+        .status-moderate { background: linear-gradient(135deg, #e67e22, #d35400); }
+        .status-high { background: linear-gradient(135deg, #dc3545, #c0392b); }
+
+        .main-status-box h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .main-status-box p {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        .domain-result-card {
+            background: #FFF;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .domain-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .domain-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .domain-score {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .domain-bar-bg {
+            height: 8px;
+            background: #EDF2F7;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .domain-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .domain-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .advice-list {
+            padding-right: 20px;
+            font-size: 0.9rem;
+            color: #4A5568;
+            margin-top: 8px;
+        }
+
+        .advice-list li {
+            margin-bottom: 6px;
+        }
+
+        .author-note {
+            background: #F0F7F9;
+            border-right: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            margin-top: 24px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .author-note h4 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .ref-section {
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+        }
+
+        .ref-section h5 {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .chart-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 20px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            .app-header, .nav-buttons, .btn, footer {
+                display: none !important;
+            }
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+            .card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+            .screen {
+                display: block !important;
+            }
+            #screen-welcome, #screen-info, #screen-test, #screen-references {
+                display: none !important;
+            }
+            #screen-result {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>اختبار محمد الباز للفحص الأولي للغة والتواصل</h1>
+        <p>فحص منزلي مبسط للأطفال من عمر سنة إلى 5 سنوات</p>
+        <div class="badge-author">إعداد وتصميم: أ. محمد إبراهيم الباز</div>
+    </header>
+
+    <div class="container">
+
+        <!-- SCREEN 1: WELCOME -->
+        <div id="screen-welcome" class="screen active">
+            <div class="card">
+                <div class="alert-box alert-info">
+                    <strong>أهلاً بكم أولياء الأمور الكرام،</strong><br>
+                    هذا الاختبار عبارة عن أداة فحص أولي منزلية مبسطة تهدف إلى مساعدة الأسرة على التعرف المبكر على مؤشرات تطور المهارات اللغوية والتواصلية لدى الطفل.
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <strong>تنبيه هام جداً:</strong><br>
+                    هذا الاختبار أداة فحص أولي استرشادية وليس تشخيصاً طبياً أو نهائياً. إذا ظهرت مؤشرات مرتفعة أو كان لديك قلق مستمر حول نمو طفلك، يوصى بمراجعة أخصائي تخاطب للتقييم الشامل.
+                </div>
+
+                <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--primary);">المهارات التي يتفحصها الاختبار:</h3>
+                <ul style="padding-right: 20px; font-size: 0.88rem; color: #4A5568; margin-bottom: 20px; line-height: 1.8;">
+                    <li>الفهم واللغة الاستقبالية وتتبع التعليمات</li>
+                    <li>التعبير اللفظي والمفردات وتكوين الجمل</li>
+                    <li>التواصل الوظيفي والاجتماعي والإشارات</li>
+                    <li>وضوح الكلام والقدرة على الفهم اللفظي</li>
+                    <li>مؤشرات وعلامات النمو التحذيرية</li>
+                </ul>
+
+                <button class="btn btn-primary" onclick="goToScreen('screen-info')">ابدأ الاختبار الآن</button>
+                <button class="btn btn-outline" onclick="goToScreen('screen-references')" style="margin-top: 10px;">الأساس العلمي للمقياس</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: CHILD INFO -->
+        <div id="screen-info" class="screen">
+            <div class="card">
+                <h2 style="font-size: 1.15rem; color: var(--primary); margin-bottom: 16px;">بيانات الطفل الأساسية</h2>
+
+                <form id="child-form" onsubmit="event.preventDefault(); startAssessment();">
+                    <div class="form-group">
+                        <label for="child-name">اسم الطفل</label>
+                        <input type="text" id="child-name" class="form-control" placeholder="أدخل اسم الطفل" required>
+                    </div>
+
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label for="child-years">العمر (سنوات)</label>
+                            <select id="child-years" class="form-control" required onchange="calculateAgeCategory()">
+                                <option value="">اختر..</option>
+                                <option value="1">سنة واحدة (1)</option>
+                                <option value="2">سنتان (2)</option>
+                                <option value="3">3 سنوات</option>
+                                <option value="4">4 سنوات</option>
+                                <option value="5">5 سنوات</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="child-months">إضافي (شهور)</label>
+                            <select id="child-months" class="form-control" required onchange="calculateAgeCategory()">
+                                <option value="0">0 شهر</option>
+                                <option value="1">1 شهر</option>
+                                <option value="2">2 شهر</option>
+                                <option value="3">3 شهور</option>
+                                <option value="4">4 شهور</option>
+                                <option value="5">5 شهور</option>
+                                <option value="6">6 شهور</option>
+                                <option value="7">7 شهور</option>
+                                <option value="8">8 شهور</option>
+                                <option value="9">9 شهور</option>
+                                <option value="10">10 شهور</option>
+                                <option value="11">11 شهر</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="age-category-notice" class="alert-box alert-info" style="display:none; font-weight:700;">
+                        المرحلة العمرية المحددة: <span id="detected-stage">-</span>
+                    </div>
+
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label for="child-dob">تاريخ الميلاد</label>
+                            <input type="date" id="child-dob" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>الجنس</label>
+                            <select id="child-gender" class="form-control">
+                                <option value="ذكر">ذكر</option>
+                                <option value="أنثى">أنثى</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>هل الطفل مولود قبل موعده (مبتسر)؟</label>
+                        <div class="radio-group">
+                            <div class="radio-btn">
+                                <input type="radio" id="prem-no" name="premature" value="لا" checked>
+                                <label for="prem-no">لا</label>
+                            </div>
+                            <div class="radio-btn">
+                                <input type="radio" id="prem-yes" name="premature" value="نعم">
+                                <label for="prem-yes">نعم</label>
+                            </div>
+                            <div class="radio-btn">
+                                <input type="radio" id="prem-unk" name="premature" value="لا أعرف">
+                                <label for="prem-unk">لا أعرف</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>هل تم فحص السمع للطفل من قبل؟</label>
+                        <div class="radio-group">
+                            <div class="radio-btn">
+                                <input type="radio" id="hear-yes" name="hearing" value="نعم (سليم)">
+                                <label for="hear-yes">نعم (سليم)</label>
+                            </div>
+                            <div class="radio-btn">
+                                <input type="radio" id="hear-no" name="hearing" value="لم يفحص" checked>
+                                <label for="hear-no">لم يفحص</label>
+                            </div>
+                            <div class="radio-btn">
+                                <input type="radio" id="hear-prob" name="hearing" value="توجد مشكلة">
+                                <label for="hear-prob">توجد مشكلة</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label>جلسات تخاطب سابقة؟</label>
+                            <select id="child-speech-sessions" class="form-control">
+                                <option value="لا">لا</option>
+                                <option value="نعم">نعم</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>يتعرض لأكثر من لغة؟</label>
+                            <select id="child-multi-lang" class="form-control">
+                                <option value="لا">لا</option>
+                                <option value="نعم">نعم</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="nav-buttons">
+                        <button type="button" class="btn btn-secondary" onclick="goToScreen('screen-welcome')">السابق</button>
+                        <button type="submit" class="btn btn-primary">الانتقال للأسئلة</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: TEST QUESTIONS -->
+        <div id="screen-test" class="screen">
+            <div class="progress-header">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">
+                    <span id="question-progress-text">سؤال 1 من 35</span>
+                    <span id="question-percentage">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span id="q-category" class="question-category">اللغة الاستقبالية</span>
+                <div id="q-text" class="question-text">نص السؤال يتجلى هنا...</div>
+
+                <div id="options-container">
+                    <!-- Dynamic Options -->
+                </div>
+
+                <div id="try-notice" class="alert-box alert-warning" style="display:none; margin-top: 15px;">
+                    💡 <strong>نصيحة:</strong> يفضل تجربة هذا النشاط مع الطفل خلال اليوم وتسجيل النتيجة لضمان دقة الفحص.
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" id="btn-prev" class="btn btn-secondary" onclick="prevQuestion()">السابق</button>
+                    <button type="button" id="btn-next" class="btn btn-primary" onclick="nextQuestion()">التالي</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: RESULTS REPORT -->
+        <div id="screen-result" class="screen">
+            <div class="card">
+                <div class="report-header">
+                    <div class="report-title">تقرير نتيجة الفحص الأولي للغة والتواصل</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top:4px;">إعداد أخصائي التخاطب: محمد إبراهيم الباز</div>
+                </div>
+
+                <div class="child-meta-grid">
+                    <div class="meta-item">الطفل: <strong id="res-name">-</strong></div>
+                    <div class="meta-item">العمر: <strong id="res-age">-</strong></div>
+                    <div class="meta-item">تاريخ الفحص: <strong id="res-date">-</strong></div>
+                    <div class="meta-item">المرحلة: <strong id="res-stage">-</strong></div>
+                </div>
+
+                <!-- Main Status Box -->
+                <div id="main-status-card" class="main-status-box status-reassuring">
+                    <h2 id="res-status-title">مؤشرات مطمئنة مبدئياً</h2>
+                    <p id="res-status-subtitle">لا توجد مؤشرات واضحة على تأخر لغوي في الفحص الحالي</p>
+                </div>
+
+                <!-- Red Flag Warning Alert if triggered -->
+                <div id="red-flag-alert" class="alert-box alert-danger" style="display:none;">
+                    🚩 <strong>تنبيه هامة جداً (علامات تحذيرية):</strong><br>
+                    <span id="red-flag-text">تم تسجيل بعض العلامات التي تستدعي تقييماً مباشراً من أخصائي التخاطب بغض النظر عن النسبة الكلية.</span>
+                </div>
+
+                <h3 style="font-size:1.05rem; margin-bottom:12px; color:var(--primary);">نتائج المجالات الفرعية:</h3>
+
+                <!-- Receptive -->
+                <div class="domain-result-card">
+                    <div class="domain-header">
+                        <span class="domain-name">1. اللغة الاستقبالية (الفهم)</span>
+                        <span id="rec-score-text" class="domain-score">0%</span>
+                    </div>
+                    <div class="domain-bar-bg">
+                        <div id="rec-bar" class="domain-bar-fill" style="width: 0%; background: var(--primary);"></div>
+                    </div>
+                    <div id="rec-desc" class="domain-desc">الشرح الخاص باللغة الاستقبالية...</div>
+                </div>
+
+                <!-- Expressive -->
+                <div class="domain-result-card">
+                    <div class="domain-header">
+                        <span class="domain-name">2. اللغة التعبيرية (الكلام)</span>
+                        <span id="exp-score-text" class="domain-score">0%</span>
+                    </div>
+                    <div class="domain-bar-bg">
+                        <div id="exp-bar" class="domain-bar-fill" style="width: 0%; background: var(--secondary);"></div>
+                    </div>
+                    <div id="exp-desc" class="domain-desc">الشرح الخاص باللغة التعبيرية...</div>
+                </div>
+
+                <!-- Communication -->
+                <div class="domain-result-card">
+                    <div class="domain-header">
+                        <span class="domain-name">3. التواصل الوظيفي والاجتماعي</span>
+                        <span id="com-score-text" class="domain-score">0%</span>
+                    </div>
+                    <div class="domain-bar-bg">
+                        <div id="com-bar" class="domain-bar-fill" style="width: 0%; background: var(--accent);"></div>
+                    </div>
+                    <div id="com-desc" class="domain-desc">الشرح الخاص بالتواصل...</div>
+                </div>
+
+                <!-- Speech Clarity -->
+                <div class="domain-result-card">
+                    <div class="domain-header">
+                        <span class="domain-name">4. وضوح الكلام (مؤشر منفصل)</span>
+                        <span id="cla-score-text" class="domain-score">0%</span>
+                    </div>
+                    <div id="cla-desc" class="domain-desc">الشرح الخاص بوضوح الكلام...</div>
+                </div>
+
+                <!-- Guidance & Recommendations -->
+                <div style="margin-top: 20px;">
+                    <h3 style="font-size:1.05rem; color:var(--primary); margin-bottom:8px;">إرشادات وتوصيات للأهل:</h3>
+                    <ul id="advice-list" class="advice-list">
+                        <!-- Dynamic Recommendations -->
+                    </ul>
+                </div>
+
+                <!-- Author Message -->
+                <div class="author-note">
+                    <h4>رسالة من أخصائي التخاطب / محمد إبراهيم الباز:</h4>
+                    <p>
+                        "كل طفل له طريقته وسرعته الخاصة في التعلم، لكن المهم جداً أن نلاحظ التطور ونقدم الدعم في الوقت المناسب. 
+                        الهدف من هذا الاختبار ليس وضع ملصق أو تشخيص نهائي على الطفل، بل استكشاف المهارات التي تحتاج إلى دعم وتنشيط مبكر. 
+                        إذا أظهر الفحص وجود مؤشرات، فلا داعي للقلق، فالاكتشاف والتطوير المبكر هما الخطوة الأهم لبناء مستقبلي لغوي قوي لطفلك."
+                    </p>
+                    <div style="margin-top:8px; font-weight:700; color:var(--primary);">محمد إبراهيم الباز - استشاري التخاطب والتربية الخاصة</div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-primary" onclick="window.print()">طباعة / حفظ التقرير PDF</button>
+                    <button type="button" class="btn btn-outline" onclick="resetAssessment()">إعادة الاختبار</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: REFERENCES -->
+        <div id="screen-references" class="screen">
+            <div class="card">
+                <h2 style="font-size: 1.15rem; color: var(--primary); margin-bottom: 12px;">الأساس العلمي والمنهجي للاختبار</h2>
+                <p style="font-size:0.9rem; color:#4A5568; line-height:1.6; margin-bottom:16px;">
+                    تم تصميم وبناء محاور هذا الفحص بالاستناد إلى مؤشرات تطور التواصل واللغة الطبيعية للأطفال المنشورة من قبل الهيئات العلمية والجمعيات الدولية المتخصصة في التخاطب والنمو، مع معالجتها وصياغتها في أسئلة منزلية تطبيقية تناسب البيئة والأسرة العربية.
+                </p>
+
+                <div class="ref-section">
+                    <h5>المراجع العلمية المعتمدة:</h5>
+                    <ol style="padding-right: 18px; line-height: 1.8;">
+                        <li><strong>American Speech-Language-Hearing Association (ASHA):</strong> Speech, Language, and Hearing Developmental Milestones.</li>
+                        <li><strong>National Institute on Deafness and Other Communication Disorders (NIDCD):</strong> Speech and Language Developmental Milestones.</li>
+                        <li><strong>Centers for Disease Control and Prevention (CDC):</strong> Developmental Milestones & Learn the Signs. Act Early.</li>
+                    </ol>
+                </div>
+
+                <div class="alert-box alert-warning" style="margin-top:20px;">
+                    <strong>تأكيد قانوني وأخلاقي:</strong> هذا التطبيق أداة فحص أولي منزلية مساعدة، ولا يغني بأي حال من الأحوال عن الفحص الإكلينيكي المباشر وتقييم مهارات اللغة والتواصل وفحص السمع الميداني بواسطة أخصائي التخاطب المعتمد.
+                </div>
+
+                <button class="btn btn-secondary" onclick="goToScreen('screen-welcome')">العودة للرئيسية</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        جميع الحقوق محفوظة © 2026 - إعداد وتصميم: أ. محمد إبراهيم الباز
+    </footer>
+
+    <script>
+        // QUESTION BANK DATA STRUCTURE
+        const QUESTION_BANK = {
+            stage1: {
+                name: "12–18 شهرًا",
+                minMonths: 12,
+                maxMonths: 18,
+                receptive: [
+                    { id: "s1_r1", text: "عندما تنادي طفلك باسمه، هل ينتبه ويلتفت لك؟", weight: 1 },
+                    { id: "s1_r2", text: "هل يفهم كلمات يومية بسيطة متكررة مثل 'تعالى'، 'هات'، 'خد'؟", weight: 1 },
+                    { id: "s1_r3", text: "هل ينفذ أمراً بسيطاً جداً بدون أن تشير له بيدك؟", weight: 1 },
+                    { id: "s1_r4", text: "هل يفهم ويبحث عندما تقول له 'فين ماما؟' أو 'فين بابا؟'؟", weight: 1 },
+                    { id: "s1_r5", text: "هل يستطيع التعرف على أشياء مألوفة (كرة، لعبة، ملعقة) عندما تسميها؟", weight: 1 },
+                    { id: "s1_r6", text: "هل ينظر أو يشير إلى شيء مألوف عندما تطلبه منه بكلامك؟", weight: 1 },
+                    { id: "s1_r7", text: "هل يفهم أسماء الأشخاص القريبين جداً منه في المنزل؟", weight: 1 },
+                    { id: "s1_r8", text: "هل يفهم أسماء بعض الأدوات اليومية التي يستخدمها (كوب، حفاضة، زجاجة)؟", weight: 1 },
+                    { id: "s1_r9", text: "هل يستجيب لتعليمات بسيطة أثناء اللعب معك (مثل: أعطيني اللعبة)؟", weight: 1 },
+                    { id: "s1_r10", text: "هل يفهم كلمات النهي أو الرفض مثل 'لا' أو 'عيب/ما تعملش' وينتبه لك؟", weight: 1 }
+                ],
+                expressive: [
+                    { id: "s1_e11", text: "هل يستخدم كلمات لها معنى واضح للأسرة (مثل: ماما، بابا، إمبو، باء)؟", weight: 1 },
+                    { id: "s1_e12", text: "هل لديه حصيلة كلمات بسيطة أخرى غير 'ماما' و'بابا'؟", weight: 1 },
+                    { id: "s1_e13", text: "هل يستخدم كلمة محددة لطلب شيء يريده (مثل 'دادا' أو 'عايز')؟", weight: 1 },
+                    { id: "s1_e14", text: "هل يحاول تقليد الأصوات والكلمات البسيطة التي ينطقها الكبار؟", weight: 1 },
+                    { id: "s1_e15", text: "هل يستخدم أصواتاً أو نغمات كلامية لجذب انتباهك لما يريد؟", weight: 1 },
+                    { id: "s1_e16", text: "هل يستخدم الإشارة بالأصبع لطلب شيء بعيد عنه؟", weight: 1 },
+                    { id: "s1_e17", text: "هل يحاول محاكاة تسمية بعض الأشياء المحيطة به؟", weight: 1 },
+                    { id: "s1_e18", text: "هل تلاحظ ظهور أصوات وكلمات جديدة لديه مع مرور الوقت؟", weight: 1 },
+                    { id: "s1_e19", text: "هل يستخدم كلمة واحدة يعبر بها عن احتياج كامل؟", weight: 1 },
+                    { id: "s1_e20", text: "هل يحاول التواصل والتحدث مع الآخرين حتى لو كان كلامه غير واضح (مناغاة معقدة)؟", weight: 1 }
+                ]
+            },
+            stage2: {
+                name: "19–24 شهرًا",
+                minMonths: 19,
+                maxMonths: 24,
+                receptive: [
+                    { id: "s2_r1", text: "هل يفهم ويستجيب لأوامر بسيطة تتكون من خطوتين متتاليتين (مثل: خذ الكرة وأعطها لبابا)؟", weight: 1 },
+                    { id: "s2_r2", text: "هل يفهم سؤال 'فين؟' ويبحث عن الشيء المفقود؟", weight: 1 },
+                    { id: "s2_r3", text: "هل يعرف ويميز ألعاب وأشياء مألوفة كثيرة عندما تسميها؟", weight: 1 },
+                    { id: "s2_r4", text: "هل يعرف وينظر لأ صور بعض الحيوانات المألوفة عند ذكر اسمها؟", weight: 1 },
+                    { id: "s2_r5", text: "هل يستطيع الإشارة إلى أجزاء جسمه الأساسية (عين، أنف، فم، يد) عند طلبها؟", weight: 1 },
+                    { id: "s2_r6", text: "هل يختار الشيء الصحيح من بين خيارين أو أكثر عندما تطلب منه ذلك؟", weight: 1 },
+                    { id: "s2_r7", text: "هل يفهم مفهوم الوضعية 'فوق' و'تحت' أثناء اللعب؟", weight: 1 },
+                    { id: "s2_r8", text: "هل يفهم معنى 'جوه' و'بره' (داخل وخارج)؟", weight: 1 },
+                    { id: "s2_r9", text: "هل يفهم الملكية البسيطة مثل 'بتاعك' و'بتاعي'؟", weight: 1 },
+                    { id: "s2_r10", text: "هل يستطيع التركيز والمتابعة عندما تقرأ له قصة مصورة قصيرة أو تغني معه؟", weight: 1 }
+                ],
+                expressive: [
+                    { id: "s2_e11", text: "هل يستخدم كلمات متناسبة ومتنوعة تتزايد باستمرار (اكثر من 20 كلمة)؟", weight: 1 },
+                    { id: "s2_e12", text: "هل يسمي العديد من الأشخاص والأشياء المألوفة من حوله؟", weight: 1 },
+                    { id: "s2_e13", text: "هل يستخدم كلمات تعبر عن الأفعال (مثل: ينوم، يأكل، يروح، باي)؟", weight: 1 },
+                    { id: "s2_e14", text: "هل يجمع كلمتين معاً لتكوين جملة بسيطة (مثل: عايز مية، بابا جه، عربية كبيرة)؟", weight: 1 },
+                    { id: "s2_e15", text: "هل يطلب ما يريده باستخدام الكلام بدلاً من البكاء فقط؟", weight: 1 },
+                    { id: "s2_e16", text: "هل يسمي أشياء في الصور عندما تسأله 'إيه ده؟'؟", weight: 1 },
+                    { id: "s2_e17", text: "هل يحاول السؤال بأسلوب بسيط (مثل: فين بابا؟ إيه ده؟)؟", weight: 1 },
+                    { id: "s2_e18", text: "هل يجيب بنعم/لا أو بكلمة عن أسئلة بسيطة تسألها له؟", weight: 1 },
+                    { id: "s2_e19", text: "هل يقلد عبارات وجمل قصيرة سمعها منك للتو؟", weight: 1 },
+                    { id: "s2_e20", text: "هل يستخدم كلماته للتواصل في مواقف وأماكن مختلفة وليس بالمنزل فقط؟", weight: 1 }
+                ]
+            },
+            stage3: {
+                name: "25–36 شهرًا",
+                minMonths: 25,
+                maxMonths: 36,
+                receptive: [
+                    { id: "s3_r1", text: "هل ينفذ أمراً مركباً من خطوتين بوضوح دون حاجة لمساعدة (مثل: اجمع ألعابك وحطها في صندوق)؟", weight: 1 },
+                    { id: "s3_r2", text: "هل يفهم ويجيب عن سؤال 'مين؟' (من)؟", weight: 1 },
+                    { id: "s3_r3", text: "هل يفهم ويجيب عن سؤال 'إيه؟' (ماذا)؟", weight: 1 },
+                    { id: "s3_r4", text: "هل يفهم أين الأشياء عند السؤال بـ 'فين؟'؟", weight: 1 },
+                    { id: "s3_r5", text: "هل يفهم أفعالاً متنوعة في الكلام (مثل: مين بياكل؟ مين بينام؟ مين بيجري؟)؟", weight: 1 },
+                    { id: "s3_r6", text: "هل يفهم المقارنة الحجمية البسيطة: 'كبير' و'صغير'؟", weight: 1 },
+                    { id: "s3_r7", text: "هل يفهم تعليمات تتضمن 'فوق' و'تحت' بثبات؟", weight: 1 },
+                    { id: "s3_r8", text: "هل يفهم معنى 'جوه' و'بره' في التوجيهات المختلفة؟", weight: 1 },
+                    { id: "s3_r9", text: "هل يستجيب للتعليمات الشفهية دون الحاجة لاستخدام الإشارات البصرية معها؟", weight: 1 },
+                    { id: "s3_r10", text: "هل يفهم معظم المحادثات والكلام اليومي الموجه له في البيت؟", weight: 1 }
+                ],
+                expressive: [
+                    { id: "s3_e11", text: "هل يتحدث بانتظام في جمل مكونة من 2 إلى 3 كلمات متناسقة؟", weight: 1 },
+                    { id: "s3_e12", text: "هل يعبر عن احتياجاته ورغباته بالكلام التعبيري المنظم؟", weight: 1 },
+                    { id: "s3_e13", text: "هل يسمي معظم أفراد الأسرة والأشياء والألعاب من حوله؟", weight: 1 },
+                    { id: "s3_e14", text: "هل يصف الحركة والأفعال التي يراها (مثل: الولد بيشرب)؟", weight: 1 },
+                    { id: "s3_e15", text: "هل يجيب عن أسئلة بسيطة موجهة له حول يومه أو ألعابه؟", weight: 1 },
+                    { id: "s3_e16", text: "هل يستطيع ذكر اسمه الأول بوضوح عندما يُسأل؟", weight: 1 },
+                    { id: "s3_e17", text: "هل يطرح أسئلة مستمرة للاستفسار مثل 'ليه؟' أو 'فين؟'؟", weight: 1 },
+                    { id: "s3_e18", text: "هل يصف أشياء بسيطة يراها (مثل: عربية حمرا، كورة كبيرة)؟", weight: 1 },
+                    { id: "s3_e19", text: "هل يعيد ويقلد الجمل اليومية البسيطة التي يسمعها؟", weight: 1 },
+                    { id: "s3_e20", text: "هل يستطيع إجراء تواصل كلامي متبادل وبسيط مع المحيطين به؟", weight: 1 }
+                ]
+            },
+            stage4: {
+                name: "37–48 شهرًا",
+                minMonths: 37,
+                maxMonths: 48,
+                receptive: [
+                    { id: "s4_r1", text: "هل يفهم الأسئلة التي تبدأ بـ 'مين؟' ويحدد الأشخاص بدقة؟", weight: 1 },
+                    { id: "s4_r2", text: "هل يفهم الأسئلة التي تبدأ بـ 'ماذا / إيه؟' والأفعال المرتبطة بها؟", weight: 1 },
+                    { id: "s4_r3", text: "هل يفهم الأماكن والاتجاهات المحددة بالسؤال بـ 'فين؟'؟", weight: 1 },
+                    { id: "s4_r4", text: "هل يفهم السؤال بـ 'ليه؟' (لماذا) والتعليلات البسيطة؟", weight: 1 },
+                    { id: "s4_r5", text: "هل ينفذ تعليمات متسلسلة من 3 خطوات (مثل: اغسل إيدك، وناشفها، وتعالى كل)؟", weight: 1 },
+                    { id: "s4_r6", text: "هل يفهم بدقة المفاهيم المكانية (فوق، تحت، أمام، خلف)؟", weight: 1 },
+                    { id: "s4_r7", text: "هل يستوعب معنى 'قدام' و'ورا'؟", weight: 1 },
+                    { id: "s4_r8", text: "هل يفهم صيغ المقارنة (أكبر من، أصغر من)؟", weight: 1 },
+                    { id: "s4_r9", text: "هل يستمع وينتبه لقصة قصيرة تُحكى له ويستوعب تفاصيلها؟", weight: 1 },
+                    { id: "s4_r10", text: "هل يجيب عن أسئلة بسيطة تدور حول القصة بعد سماعها؟", weight: 1 }
+                ],
+                expressive: [
+                    { id: "s4_e11", text: "هل يتحدث في جمل أطول مكونة من 4 كلمات أو أكثر؟", weight: 1 },
+                    { id: "s4_e12", text: "هل يستطيع وصف أحداث أو أحداث داخل صورة مصورة بتفاصيل؟", weight: 1 },
+                    { id: "s4_e13", text: "هل يحكي للأسرة موقفاً بسيطاً حدث معه في الروضة أو الشارع؟", weight: 1 },
+                    { id: "s4_e14", text: "هل يستطيع سرد حكاية أو قصة بسيطة متتابعة الأفكار؟", weight: 1 },
+                    { id: "s4_e15", text: "هل يستخدم ظروف الزمان البسيطة بشكل صحيح مثل (قبل، بعد)؟", weight: 1 },
+                    { id: "s4_e16", text: "هل يشرح سبباً بسيطاً عندما تسأله لماذا (مثل: عيطت عشان وقعت)؟", weight: 1 },
+                    { id: "s4_e17", text: "هل يقارن بين الأشياء بوضوح باستخدام الكلام؟", weight: 1 },
+                    { id: "s4_e18", text: "هل يعبر عن مشاعره (زعلان، فرحان، خايف) باستخدام الكلمات؟", weight: 1 },
+                    { id: "s4_e19", text: "هل يشارك في حوار ودائم التواصل بالكلام مع الآخرين؟", weight: 1 },
+                    { id: "s4_e20", text: "هل يوصل احتياجاته وأفكاره الشاملة للآخرين بلغة واضحة؟", weight: 1 }
+                ]
+            },
+            stage5: {
+                name: "49–60 شهرًا",
+                minMonths: 49,
+                maxMonths: 60,
+                receptive: [
+                    { id: "s5_r1", text: "هل يفهم الأسئلة المركبة بـ 'إيه' وما يترتب عليها؟", weight: 1 },
+                    { id: "s5_r2", text: "هل يفهم أسئلة الشخصيات 'مين' والوظائف الفئوية؟", weight: 1 },
+                    { id: "s5_r3", text: "هل يفهم العلاقات المكانية المعقدة بالسؤال عن 'فين'؟", weight: 1 },
+                    { id: "s5_r4", text: "هل يفهم مفهوم الوقت والتسلسل الزمني بالسؤال بـ 'إمتى' (متى)؟", weight: 1 },
+                    { id: "s5_r5", text: "هل يفهم الأسباب والتعلات اللفظية بـ 'ليه' (لماذا)؟", weight: 1 },
+                    { id: "s5_r6", text: "هل يفهم كيفية العمل أو خطوات التنفيذ بالسؤال بـ 'إزاي' (كيف)؟", weight: 1 },
+                    { id: "s5_r7", text: "هل ينفذ تعليمات مركبة ومتعددة التفاصيل بالترتيب المكتمل؟", weight: 1 },
+                    { id: "s5_r8", text: "هل يفهم التتابع الزمني 'قبل ما نعمل كذا.. نعمل كذا'؟", weight: 1 },
+                    { id: "s5_r9", text: "هل يفهم مفاهيم الترتيب مثل 'أول واحد' و'آخر واحد'؟", weight: 1 },
+                    { id: "s5_r10", text: "هل يفهم الحكايات والقصص المكتملة ويستنتج منها الإجابات الصحيحة؟", weight: 1 }
+                ],
+                expressive: [
+                    { id: "s5_e11", text: "هل يتحدث بلغة سليمة وقواعد جيدة وجمل طويلة وواضحة المعنى؟", weight: 1 },
+                    { id: "s5_e12", text: "هل يصف المشاهد والصور بتفاصيل متعددة ودقيقة؟", weight: 1 },
+                    { id: "s5_e13", text: "هل يسرد قصصاً متكاملة فيها بداية وأحداث ونهاية ترابطية؟", weight: 1 },
+                    { id: "s5_e14", text: "هل يحافظ على موضوع الحديث دون الخروج عنه فجأة أثناء الحوار؟", weight: 1 },
+                    { id: "s5_e15", text: "هل يجيب بوضوح ودقة عن أسئلة 'ليه؟' و'إزاي؟'؟", weight: 1 },
+                    { id: "s5_e16", text: "هل يشرح طريقة لعب شيء أو خطوات عمل نشاط بسيط بوضوح؟", weight: 1 },
+                    { id: "s5_e17", text: "هل يعبر عن رأيه واختياراته الشخصية مع ذكر الأسباب؟", weight: 1 },
+                    { id: "s5_e18", text: "هل يستطيع إدارة حوار متبادل ومتكافئ مع الكبار والأطفال؟", weight: 1 },
+                    { id: "s5_e19", text: "هل يحكي عن حدث ماضي بطريقة يفهمها شخص لم يكن متواجداً معكما؟", weight: 1 },
+                    { id: "s5_e20", text: "هل يستعمل اللغة بكفاءة عالية للتعبير عن الأفكار والتخيل والحلول؟", weight: 1 }
+                ]
+            }
+        };
+
+        // FUNCTIONAL COMMUNICATION QUESTIONS (15 Items Common with Adaptive Context)
+        const FUNCTIONAL_COMMUNICATION_QUESTIONS = [
+            { id: "fc_1", text: "هل يستخدم طفلك الإشارة بالأصبع لطلب الأشياء التي يريد الحصول عليها؟", weight: 1 },
+            { id: "fc_2", text: "هل يشير بيده/أصبعه لمشاركتك الاهتمام بشيء مثير يراه (مثل: طائرة في السماء، قطة)؟", weight: 1 },
+            { id: "fc_3", text: "هل يحاول جذب انتباه الأم أو الأب لتأمل ما يفعله بالنظر أو الصوت أو اللمس؟", weight: 1 },
+            { id: "fc_4", text: "هل يقلد حركات وتصرفات الآخرين أثناء اللعب والتفاعل في المنزل؟", weight: 1 },
+            { id: "fc_5", text: "هل يقلد الأصوات والكلمات والتعبيرات اللفظية التي يعبر بها الكبار؟", weight: 1 },
+            { id: "fc_6", text: "هل يشارك في اللعب التفاعلي المتبادل معك ومع الآخرين (مثل رمي الكرة، الغميضة)؟", weight: 1 },
+            { id: "fc_7", text: "هل يستطيع انتظار دوره البسيط أثناء اللعب التشاركي؟", weight: 1 },
+            { id: "fc_8", text: "هل يستجيب ويبدي اهتماماً عندما يتحدث معه شخص معروف بالأسرة؟", weight: 1 },
+            { id: "fc_9", text: "هل يبدأ التواصل والتفاعل بنفسه مع الأسرة بدون انتشاله أو البدء منه دائماً؟", weight: 1 },
+            { id: "fc_10", text: "هل يطلب المساعدة منك بطريقة واضحة عندما يصعب عليه فتح لعبة أو الوصول لشيء؟", weight: 1 },
+            { id: "fc_11", text: "هل يستطيع رفض الشيء غير المرغوب بطريقة مناسبة (بالكلمة أو هز الرأس) بدل الصراخ الشديد؟", weight: 1 },
+            { id: "fc_12", text: "هل يدمج استخدام الإشارة والتواصل البصري مع الكلام أثناء طلب احتياجاته؟", weight: 1 },
+            { id: "fc_13", text: "هل يستخدم مهارات التواصل في مواقف وأماكن مختلفة (البيت، الروضة، أقارب)؟", weight: 1 },
+            { id: "fc_14", text: "هل يتفاعل ويتواصل بأسلوب مناسب مع الأطفال الآخرين القريبين من عمره؟", weight: 1 },
+            { id: "fc_15", text: "هل يستخدم التواصل للوصول إلى هدف محدد واضح بدلاً من الاكتفاء بالبكاء والغضب؟", weight: 1 }
+        ];
+
+        // SPEECH CLARITY QUESTIONS
+        const SPEECH_CLARITY_QUESTIONS = [
+            {
+                id: "sc_main",
+                text: "عندما يتكلم طفلك، ما مدى قدرتك وقدرة المحيطين على فهم كلامه؟",
+                weight: 2,
+                options: [
+                    { text: "أفهم معظم كلامه بسهولة ووضوح", score: 3 },
+                    { text: "أفهم جزءاً كبيراً من كلامه", score: 2 },
+                    { text: "أفهم جزءاً قليلًا فقط من كلامه", score: 1 },
+                    { text: "معظم كلامه غير مفهوم إطلاقاً", score: 0 }
+                ]
+            },
+            { id: "sc_1", text: "هل يحذف أصواتاً وحروفاً كثيرة من الكلمات عند التحدث؟", weight: 1, isInverse: true },
+            { id: "sc_2", text: "هل يغير شكل الكلمات ويبدلها بصورة تجعلها غريبة؟", weight: 1, isInverse: true },
+            { id: "sc_3", text: "هل كلامه غير واضح حتى للمحيطين المقربين منه في الأسرة؟", weight: 1, isInverse: true },
+            { id: "sc_4", text: "هل يجد الأشخاص الغرباء (خارج الأسرة) صعوبة كبيرة في فهم ما يقوله؟", weight: 1, isInverse: true }
+        ];
+
+        // RED FLAG WARNING QUESTIONS
+        const RED_FLAG_QUESTIONS = [
+            { id: "rf_1", text: "هل فقد الطفل كلمات أو مهارات تواصلية كان يستعملها ويتقنها سابقاً؟", redFlag: true },
+            { id: "rf_2", text: "هل توقف الطفل عن استجابة التفاعل أو النداء باسمه بشكل ملحوظ؟", redFlag: true },
+            { id: "rf_3", text: "هل يلاحظ عليه انعدام التواصل البصري والإشارة باليد نهائياً للتواصل؟", redFlag: true },
+            { id: "rf_4", text: "هل يشك الأهل في مدى قدرته على السمع التام للأصوات المحيطة؟", redFlag: true }
+        ];
+
+        // STANDARD OPTIONS FOR SCORING (3, 2, 1, 0, null)
+        const STANDARD_OPTIONS = [
+            { text: "نعم، يقوم بها وحده وبوضوح ومستقل", score: 3, desc: "أداء ممتاز ومستقل" },
+            { text: "يقوم بها أحيانًا بشكل غير منتظم", score: 2, desc: "أداء غير ثابت" },
+            { text: "يقوم بها فقط مع مساعدة أو إشارة", score: 1, desc: "يحتاج دعم ومساعدة" },
+            { text: "لا يستطيع القيام بها نهائياً", score: 0, desc: "المهارة غير موجودة" },
+            { text: "لا أعرف / لم أجرب هذا مع الطفل", score: null, desc: "يتطلب التجربة للتحقق", isUnknown: true }
+        ];
+
+        // APP STATE
+        let appState = {
+            childInfo: {},
+            selectedStageKey: null,
+            activeQuestionsList: [],
+            currentQuestionIndex: 0,
+            answers: {} // questionId -> score / state
+        };
+
+        // NAVIGATION LOGIC
+        function goToScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // AGE DETECTOR & STAGE ALLOCATOR
+        function calculateAgeCategory() {
+            const years = parseInt(document.getElementById('child-years').value) || 0;
+            const months = parseInt(document.getElementById('child-months').value) || 0;
+            const totalMonths = (years * 12) + months;
+
+            const noticeBox = document.getElementById('age-category-notice');
+            const stageSpan = document.getElementById('detected-stage');
+
+            if (totalMonths < 12) {
+                noticeBox.style.display = 'block';
+                noticeBox.className = 'alert-box alert-danger';
+                stageSpan.innerText = "العمر أقل من سنة (12 شهرًا). هذا الاختبار مخصص للأطفال من سنة إلى 5 سنوات.";
+                appState.selectedStageKey = null;
+                return;
+            } else if (totalMonths >= 12 && totalMonths <= 18) {
+                appState.selectedStageKey = 'stage1';
+            } else if (totalMonths >= 19 && totalMonths <= 24) {
+                appState.selectedStageKey = 'stage2';
+            } else if (totalMonths >= 25 && totalMonths <= 36) {
+                appState.selectedStageKey = 'stage3';
+            } else if (totalMonths >= 37 && totalMonths <= 48) {
+                appState.selectedStageKey = 'stage4';
+            } else if (totalMonths >= 49 && totalMonths <= 60) {
+                appState.selectedStageKey = 'stage5';
+            } else {
+                noticeBox.style.display = 'block';
+                noticeBox.className = 'alert-box alert-warning';
+                stageSpan.innerText = "العمر يتجاوز 5 سنوات (60 شهراً). سيتم تطبيق أسئلة مرحلة (49–60 شهراً) كحد أقصى للمقياس.";
+                appState.selectedStageKey = 'stage5';
+                return;
+            }
+
+            noticeBox.style.display = 'block';
+            noticeBox.className = 'alert-box alert-info';
+            stageSpan.innerText = QUESTION_BANK[appState.selectedStageKey].name;
+        }
+
+        // START ASSESSMENT
+        function startAssessment() {
+            const name = document.getElementById('child-name').value.trim();
+            const years = document.getElementById('child-years').value;
+            const months = document.getElementById('child-months').value;
+
+            if (!name) {
+                alert('يرجى كتابة اسم الطفل.');
+                return;
+            }
+            if (!years) {
+                alert('يرجى تحديد عمر الطفل بالسنوات.');
+                return;
+            }
+
+            calculateAgeCategory();
+
+            if (!appState.selectedStageKey) {
+                alert('عمر الطفل يتطلب أن يكون بين 12 إلى 60 شهراً للاختبار.');
+                return;
+            }
+
+            // Save Child Info
+            appState.childInfo = {
+                name: name,
+                years: years,
+                months: months,
+                totalMonths: (parseInt(years)*12) + parseInt(months),
+                dob: document.getElementById('child-dob').value || 'غير محدد',
+                gender: document.getElementById('child-gender').value,
+                premature: document.querySelector('input[name="premature"]:checked').value,
+                hearing: document.querySelector('input[name="hearing"]:checked').value,
+                speechSessions: document.getElementById('child-speech-sessions').value,
+                multiLang: document.getElementById('child-multi-lang').value,
+                date: new Date().toLocaleDateString('ar-EG')
+            };
+
+            // BUILD QUESTION BANK FOR CURRENT CHILD
+            const stageData = QUESTION_BANK[appState.selectedStageKey];
+            appState.activeQuestionsList = [];
+
+            // 1. Receptive Questions (10)
+            stageData.receptive.forEach(q => {
+                appState.activeQuestionsList.push({ ...q, category: 'اللغة الاستقبالية', domain: 'receptive' });
+            });
+
+            // 2. Expressive Questions (10)
+            stageData.expressive.forEach(q => {
+                appState.activeQuestionsList.push({ ...q, category: 'اللغة التعبيرية', domain: 'expressive' });
+            });
+
+            // 3. Functional Communication (15)
+            FUNCTIONAL_COMMUNICATION_QUESTIONS.forEach(q => {
+                appState.activeQuestionsList.push({ ...q, category: 'التواصل الوظيفي والاجتماعي', domain: 'communication' });
+            });
+
+            // 4. Speech Clarity Questions
+            SPEECH_CLARITY_QUESTIONS.forEach(q => {
+                appState.activeQuestionsList.push({ ...q, category: 'وضوح الكلام والنطق', domain: 'clarity' });
+            });
+
+            // 5. Red Flag Questions
+            RED_FLAG_QUESTIONS.forEach(q => {
+                appState.activeQuestionsList.push({ ...q, category: 'العلامات النمو التحذيرية', domain: 'redflag' });
+            });
+
+            appState.currentQuestionIndex = 0;
+            appState.answers = {};
+
+            renderQuestion();
+            goToScreen('screen-test');
+        }
+
+        // RENDER CURRENT QUESTION
+        function renderQuestion() {
+            const index = appState.currentQuestionIndex;
+            const total = appState.activeQuestionsList.length;
+            const q = appState.activeQuestionsList[index];
+
+            // Update Header & Progress
+            document.getElementById('question-progress-text').innerText = `سؤال ${index + 1} من ${total}`;
+            const pct = Math.round(((index) / total) * 100);
+            document.getElementById('question-percentage').innerText = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            // Question Details
+            document.getElementById('q-category').innerText = q.category;
+            document.getElementById('q-text').innerText = q.text;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            document.getElementById('try-notice').style.display = 'none';
+
+            // Determine Options to render
+            let optsToRender = STANDARD_OPTIONS;
+
+            if (q.domain === 'clarity' && q.options) {
+                optsToRender = q.options;
+            } else if (q.domain === 'clarity' && q.isInverse) {
+                optsToRender = [
+                    { text: "لا، لا يفعل ذلك (طبيعي ومطمئن)", score: 3 },
+                    { text: "يفعل ذلك أحياناً وبشكل بسيط", score: 2 },
+                    { text: "نعم، يفعل ذلك كثيراً وواضح", score: 0 },
+                    { text: "لا أعرف / لم ألاحظ بعد", score: null, isUnknown: true }
+                ];
+            } else if (q.domain === 'redflag') {
+                optsToRender = [
+                    { text: "لا، لا تعاني من هذه المشكلة", score: 3 },
+                    { text: "نعم، هذه المشكلة موجودة بالفعل", score: 0, isRedFlagTrigger: true },
+                    { text: "غير متأكد / أحياناً", score: 1 }
+                ];
+            }
+
+            const currentAnswer = appState.answers[q.id];
+
+            optsToRender.forEach((opt, idx) => {
+                const optCard = document.createElement('div');
+                optCard.className = 'option-card';
+                if (currentAnswer !== undefined && currentAnswer === opt.score) {
+                    optCard.classList.add('selected');
+                    if (opt.isUnknown) {
+                        document.getElementById('try-notice').style.display = 'block';
+                    }
+                }
+
+                optCard.onclick = () => selectOption(q.id, opt.score, opt.isUnknown, optCard);
+
+                optCard.innerHTML = `
+                    <div>
+                        <div class="option-title">${opt.text}</div>
+                        ${opt.desc ? `<div class="option-desc">${opt.desc}</div>` : ''}
+                    </div>
+                    <div class="option-radio"></div>
+                `;
+                optionsContainer.appendChild(optCard);
+            });
+
+            // Update Navigation Button States
+            document.getElementById('btn-prev').style.visibility = (index === 0) ? 'hidden' : 'visible';
+            document.getElementById('btn-next').innerText = (index === total - 1) ? 'عرض النتيجة والتقرير' : 'التالي';
+        }
+
+        // HANDLE OPTION SELECTION
+        function selectOption(qId, score, isUnknown, element) {
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+
+            appState.answers[qId] = score;
+
+            const tryNotice = document.getElementById('try-notice');
+            if (isUnknown) {
+                tryNotice.style.display = 'block';
+            } else {
+                tryNotice.style.display = 'none';
+            }
+        }
+
+        // NEXT & PREVIOUS QUESTION HANDLERS
+        function nextQuestion() {
+            const index = appState.currentQuestionIndex;
+            const q = appState.activeQuestionsList[index];
+
+            if (appState.answers[q.id] === undefined) {
+                alert('يرجى إجابة السؤال قبل الانتقال للسؤال التالي.');
+                return;
+            }
+
+            if (index < appState.activeQuestionsList.length - 1) {
+                appState.currentQuestionIndex++;
+                renderQuestion();
+                window.scrollTo({ top: 100, behavior: 'smooth' });
+            } else {
+                calculateAndShowResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (appState.currentQuestionIndex > 0) {
+                appState.currentQuestionIndex--;
+                renderQuestion();
+                window.scrollTo({ top: 100, behavior: 'smooth' });
+            }
+        }
+
+        // SCORING ENGINE & RESULTS GENERATION
+        function calculateAndShowResults() {
+            let totals = {
+                receptive: { scored: 0, maxPossible: 0 },
+                expressive: { scored: 0, maxPossible: 0 },
+                communication: { scored: 0, maxPossible: 0 },
+                clarity: { scored: 0, maxPossible: 0 }
+            };
+
+            let redFlagTriggered = false;
+
+            appState.activeQuestionsList.forEach(q => {
+                const answerScore = appState.answers[q.id];
+
+                if (q.domain === 'redflag') {
+                    if (answerScore === 0) {
+                        redFlagTriggered = true;
+                    }
+                } else if (totals[q.domain]) {
+                    if (answerScore !== null && answerScore !== undefined) {
+                        const weight = q.weight || 1;
+                        totals[q.domain].scored += (answerScore * weight);
+                        totals[q.domain].maxPossible += (3 * weight);
+                    }
+                }
+            });
+
+            // Calculate Percentages
+            const getPct = (domain) => {
+                const d = totals[domain];
+                if (d.maxPossible === 0) return 100;
+                return Math.round((d.scored / d.maxPossible) * 100);
+            };
+
+            const recPct = getPct('receptive');
+            const expPct = getPct('expressive');
+            const comPct = getPct('communication');
+            const claPct = getPct('clarity');
+
+            // Overall Percentage Average
+            const overallAvg = Math.round((recPct + expPct + comPct) / 3);
+
+            // Populate Metadata
+            const info = appState.childInfo;
+            document.getElementById('res-name').innerText = info.name;
+            document.getElementById('res-age').innerText = `${info.years} سنوات و ${info.months} شهور`;
+            document.getElementById('res-date').innerText = info.date;
+            document.getElementById('res-stage').innerText = QUESTION_BANK[appState.selectedStageKey].name;
+
+            // DOMAINS SCORES DISPLAY
+            document.getElementById('rec-score-text').innerText = `${recPct}%`;
+            document.getElementById('rec-bar').style.width = `${recPct}%`;
+
+            document.getElementById('exp-score-text').innerText = `${expPct}%`;
+            document.getElementById('exp-bar').style.width = `${expPct}%`;
+
+            document.getElementById('com-score-text').innerText = `${comPct}%`;
+            document.getElementById('com-bar').style.width = `${comPct}%`;
+
+            document.getElementById('cla-score-text').innerText = `${claPct}%`;
+
+            // DESCRIPTIONS PER DOMAIN
+            const getDomainDesc = (pct, domainName) => {
+                if (pct >= 80) return `مستوى مطمئن جداً في ${domainName}. المهارات متطابقة مع التطور الطبيعي للعمر.`;
+                if (pct >= 65) return `مؤشرات بسيطة في ${domainName}. المهارات متطورة ولكن تحتاج إلى دعم وتنشيط لغوي منزل بسيط.`;
+                if (pct >= 45) return `مؤشرات متوسطة لتأخر المهارات في ${domainName}. توجد فجوة ملحوظة مقارنة بالأقران في نفس الفئة العمرية.`;
+                return `مؤشرات مرتفعة لتأخر المهارات في ${domainName}. يُوصى بشدة بالتوجيه لإجراء تقييم تخاطب متخصص.`;
+            };
+
+            document.getElementById('rec-desc').innerText = getDomainDesc(recPct, "اللغة الاستقبالية");
+            document.getElementById('exp-desc').innerText = getDomainDesc(expPct, "اللغة التعبيرية");
+            document.getElementById('com-desc').innerText = getDomainDesc(comPct, "التواصل الوظيفي");
+            document.getElementById('cla-desc').innerText = getDomainDesc(claPct, "وضوح الكلام");
+
+            // MAIN DIAGNOSTIC PATTERN (Non-clinical & Safe)
+            const mainStatusCard = document.getElementById('main-status-card');
+            const statusTitle = document.getElementById('res-status-title');
+            const statusSubtitle = document.getElementById('res-status-subtitle');
+
+            let patternTitle = "";
+            let patternSubtitle = "";
+            let statusClass = "status-reassuring";
+
+            // Pattern Logic Comparison
+            const gap = recPct - expPct;
+
+            if (gap >= 20 && recPct >= 65) {
+                // Expressive Delay Specific
+                patternTitle = "مؤشرات على تأخر لغوي تعبيري";
+                patternSubtitle = "تشير الإجابات إلى أن فهم الطفل واستيعابه للغة جيد ومناسب لعمره، مع وجود فجوة وأقل أداء واضح في قدرته على التعبير بالكلمات والجمل.";
+                statusClass = "status-mild";
+            } else if (recPct < 65 && expPct < 65) {
+                // Receptive & Expressive
+                patternTitle = "مؤشرات على صعوبة لغوية استقبالية وتعبيرية معاً";
+                patternSubtitle = "تظهر النتائج وجود مؤشرات على صعوبة متوازية في فهم اللغة الموجه للطفل والتعبير اللفظي، مما يستدعي تقييماً شاملاً.";
+                statusClass = "status-moderate";
+            } else if (recPct < 65 && expPct >= recPct) {
+                // Receptive Difficulty
+                patternTitle = "مؤشرات على صعوبة في فهم واستقبال اللغة";
+                patternSubtitle = "تبين الإجابات أن قدرة الطفل على التعبير أفضل نسبياً من قدرته على فهم واستيعاب التعليمات، مما يتطلب تركيزاً على تنشيط الفهم.";
+                statusClass = "status-moderate";
+            } else if (overallAvg >= 80) {
+                patternTitle = "ضمن النطاق المطمئن مبدئياً";
+                patternSubtitle = "لا توجد مؤشرات واضحة على تأخر لغوي في الفحص الحالي. أداء الطفل متناسب كلياً مع الفئة العمرية.";
+                statusClass = "status-reassuring";
+            } else if (overallAvg >= 65) {
+                patternTitle = "توجد مؤشرات بسيطة على تأخر لغوي";
+                patternSubtitle = "أداء الطفل قريب من المستوى المطلوب مع وجود بعض المهارات اللغوية التي تتطلب تحفيزاً منزلياً ومتابعة مستمرة.";
+                statusClass = "status-mild";
+            } else if (overallAvg >= 45) {
+                patternTitle = "توجد مؤشرات متوسطة على تأخر لغوي";
+                patternSubtitle = "توجد فجوة ملحوظة في أداء العديد من المهارات المحددة لهذه المرحلة العمرية، ويُفضل إجراء تقييم تخاطب شامل.";
+                statusClass = "status-moderate";
+            } else {
+                patternTitle = "توجد مؤشرات مرتفعة على تأخر لغوي";
+                patternSubtitle = "تظهر نتائج الفحص فجوة كبيرة في المهارات اللغوية والتواصلية المتوقعة للعمر، ويُنصح بالمتابعة وتقييم التخاطب المتخصص في أقرب وقت.";
+                statusClass = "status-high";
+            }
+
+            // Red Flag Priority Override
+            const redFlagAlert = document.getElementById('red-flag-alert');
+            if (redFlagTriggered) {
+                redFlagAlert.style.display = 'block';
+                if (statusClass === "status-reassuring") {
+                    statusClass = "status-mild";
+                    patternTitle += " (مع وجود تنبيهات تحذيرية)";
+                }
+            } else {
+                redFlagAlert.style.display = 'none';
+            }
+
+            mainStatusCard.className = `main-status-box ${statusClass}`;
+            statusTitle.innerText = patternTitle;
+            statusSubtitle.innerText = patternSubtitle;
+
+            // RECOMMENDATIONS GENERATION
+            const adviceList = document.getElementById('advice-list');
+            adviceList.innerHTML = '';
+
+            let adviceItems = [];
+
+            if (gap >= 20 || expPct < 65) {
+                adviceItems.push("التركيز اليومي على وصف الأنشطة والوسائل، وتسمية الأشياء المحيطة بالأفعال والمسميات.");
+                adviceItems.push("توسيع جمل الطفل (إذا قال: 'عربية'، قولي له: 'نعم عربية حمراء كبيرة').");
+                adviceItems.push("إعطاء الطفل فرصة زمنية كافية للتعبير بالكلام بدلاً من استجابة احتياجاته فوراً بمجرد البكاء أو الإشارة.");
+            }
+
+            if (recPct < 65) {
+                adviceItems.push("التدريب على تنفيذ الأوامر والتعليمات البسيطة والتدرج فيها خطوة بخطوة أثناء اللعب.");
+                adviceItems.push("استخدام لغة وبسيطة ومباشرة مع الطفل، والتأكد من تواصله البصري أثناء الحديث معه.");
+                adviceItems.push("تسمية الأفعال والمفاهيم المكانية (فوق، تحت، جوه) داخل مواقف الحياة اليومية.");
+            }
+
+            if (comPct < 65) {
+                adviceItems.push("زيادة أوقات اللعب التبادلي والتفاعلي المشترك (مثل اللعب بالكرة، والغميضة، وتقليد الأدوار).");
+                adviceItems.push("تشجيع الطفل على استخدام الإشارة والكلام معاً للطلب والمشاركة الاجتماعية.");
+                adviceItems.push("تقليل استخدام الشاشات والأجهزة الإلكترونية وزيادة الاحتكاك والتفاعل الحي مع الأسرة والأطفال.");
+            }
+
+            if (adviceItems.length === 0) {
+                adviceItems.push("الاستمرار في القراءة اليومية للقصص المصورة والتحدث والتفاعل المستمر مع الطفل.");
+                adviceItems.push("تشجيع الطفل على الحوار والتعبير عن رأيه ومشاراعره في مواقف اليوم المختلفة.");
+            }
+
+            adviceItems.forEach(item => {
+                const li = document.createElement('li');
+                li.innerText = item;
+                adviceList.appendChild(li);
+            });
+
+            goToScreen('screen-result');
+        }
+
+        // RESET ASSESSMENT
+        function resetAssessment() {
+            appState.answers = {};
+            appState.currentQuestionIndex = 0;
+            goToScreen('screen-welcome');
+        }
+    </script>
+</body>
+</html>
